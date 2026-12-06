@@ -1,7 +1,7 @@
 // ======================================================
 // CONFIGURAÇÕES (é aqui que você mexe no dia a dia)
 // ======================================================
-
+ 
 // Produtos em promoção:  "id-do-produto": preço promocional
 const PROMOCOES = {
     "classico": 19.90,
@@ -9,26 +9,26 @@ const PROMOCOES = {
     "batata": 12,
     "milkshake": 11
 };
-
+ 
 // Etiquetas: lista de ids que recebem cada uma
 // (a etiqueta "Promoção" aparece sozinha nos produtos de PROMOCOES)
 const ETIQUETAS = {
     "mais-pedidos": ["classico", "cheddar-bacon", "batata"],
     "novidade": ["jalapeno", "brownie"]
 };
-
+ 
 // Texto que aparece em cada etiqueta
 const ROTULOS = {
     "promocao": "Promoção",
     "novidade": "Novidade",
     "mais-pedidos": "Mais pedidos"
 };
-
+ 
 const TAXA_ENTREGA = 6;
 const ENTREGA_GRATIS = true; // true = a taxa aparece e é abatida como desconto
-
+ 
 const CUPONS = { BURGER10: 0.10, BURGER20: 0.20 };
-
+ 
 // ======================================================
 // DADOS
 // ======================================================
@@ -48,7 +48,7 @@ const produtos = [
     { id: "milkshake",      nome: "Milkshake",        preco: 15, categoria: "Sobremesas" },
     { id: "brownie",        nome: "Brownie",          preco: 12, categoria: "Sobremesas" }
 ];
-
+ 
 // ======================================================
 // ESTADO
 // ======================================================
@@ -56,7 +56,7 @@ let categoriaAtual = "Hambúrgueres";
 let modo = "Retirada";
 let cupomAtivo = null;
 let carrinho = carregarCarrinho(); // { idDoProduto: quantidade }
-
+ 
 // ======================================================
 // ELEMENTOS
 // ======================================================
@@ -67,18 +67,18 @@ const elGridPromo = document.getElementById("grid-promocoes");
 const elItens = document.getElementById("itens-carrinho");
 const elModos = document.getElementById("modos");
 const elMsgCupom = document.getElementById("msg-cupom");
-
+ 
 // ======================================================
 // UTILIDADES
 // ======================================================
 function formatar(valor) {
     return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
-
+ 
 function arredondar(valor) {
     return Math.round(valor * 100) / 100;
 }
-
+ 
 function carregarCarrinho() {
     try {
         const salvo = JSON.parse(localStorage.getItem("carrinho")) || {};
@@ -92,11 +92,11 @@ function carregarCarrinho() {
         return {};
     }
 }
-
+ 
 function salvarCarrinho() {
     localStorage.setItem("carrinho", JSON.stringify(carrinho));
 }
-
+ 
 // Avisa no console se algum id das configurações estiver errado
 function validarConfiguracao() {
     const ids = produtos.map(p => p.id);
@@ -106,18 +106,18 @@ function validarConfiguracao() {
     Object.keys(PROMOCOES).forEach(id => conferir(id, "PROMOCOES"));
     Object.entries(ETIQUETAS).forEach(([nome, lista]) => lista.forEach(id => conferir(id, `ETIQUETAS.${nome}`)));
 }
-
+ 
 // ======================================================
 // PREÇOS E ETIQUETAS
 // ======================================================
 function emPromocao(produto) {
     return produto.id in PROMOCOES;
 }
-
+ 
 function precoAtual(produto) {
     return emPromocao(produto) ? PROMOCOES[produto.id] : produto.preco;
 }
-
+ 
 function etiquetasDe(produto) {
     const lista = [];
     if (emPromocao(produto)) lista.push("promocao");
@@ -126,7 +126,7 @@ function etiquetasDe(produto) {
     }
     return lista;
 }
-
+ 
 // ======================================================
 // CARDÁPIO
 // ======================================================
@@ -134,11 +134,11 @@ function criarCard(p) {
     const etiquetas = etiquetasDe(p)
         .map(nome => `<span class="etiqueta ${nome}">${ROTULOS[nome]}</span>`)
         .join("");
-
+ 
     const precos = emPromocao(p)
         ? `<span class="preco-antigo">${formatar(p.preco)}</span><span class="preco">${formatar(precoAtual(p))}</span>`
         : `<span class="preco">${formatar(p.preco)}</span>`;
-
+ 
     return `
         <article class="card">
             <div class="etiquetas">${etiquetas}</div>
@@ -148,33 +148,33 @@ function criarCard(p) {
             <button data-add="${p.id}">Adicionar</button>
         </article>`;
 }
-
+ 
 function renderizarCategorias() {
     const nomes = [...new Set(produtos.map(p => p.categoria))];
     elCategorias.innerHTML = nomes
         .map(n => `<button class="chip ${n === categoriaAtual ? "ativo" : ""}" data-categoria="${n}">${n}</button>`)
         .join("");
 }
-
+ 
 function renderizarProdutos() {
     elGrid.innerHTML = produtos
         .filter(p => p.categoria === categoriaAtual)
         .map(criarCard)
         .join("");
 }
-
+ 
 function renderizarPromocoes() {
     const lista = produtos.filter(emPromocao);
     elSecaoPromo.hidden = lista.length === 0; // sem promoção, a área some
     elGridPromo.innerHTML = lista.map(criarCard).join("");
 }
-
+ 
 // ======================================================
 // CARRINHO
 // ======================================================
 function renderizarCarrinho() {
     const ids = Object.keys(carrinho);
-
+ 
     if (ids.length === 0) {
         elItens.innerHTML = `<li class="vazio">Seu carrinho está vazio.</li>`;
     } else {
@@ -193,10 +193,10 @@ function renderizarCarrinho() {
                 </li>`;
         }).join("");
     }
-
+ 
     atualizarTotais();
 }
-
+ 
 function calcularSubtotal() {
     const soma = Object.entries(carrinho).reduce((acc, [id, qtd]) => {
         const p = produtos.find(prod => prod.id === id);
@@ -204,39 +204,44 @@ function calcularSubtotal() {
     }, 0);
     return arredondar(soma);
 }
-
+ 
 function atualizarTotais() {
     const subtotal = calcularSubtotal();
     const entrega = modo === "Delivery" && subtotal > 0 ? TAXA_ENTREGA : 0;
     const descontoEntrega = ENTREGA_GRATIS ? entrega : 0;
     const descontoCupom = cupomAtivo ? arredondar(subtotal * CUPONS[cupomAtivo]) : 0;
     const total = subtotal + entrega - descontoEntrega - descontoCupom;
-
+ 
     document.getElementById("subtotal").textContent = formatar(subtotal);
     document.getElementById("entrega").textContent = formatar(entrega);
     document.getElementById("entrega-gratis").textContent = "− " + formatar(descontoEntrega);
     document.getElementById("desconto").textContent = "− " + formatar(descontoCupom);
     document.getElementById("total").textContent = formatar(total);
-
+ 
+    // resumo da barra flutuante (mobile)
+    const qtdItens = Object.values(carrinho).reduce((soma, q) => soma + q, 0);
+    document.getElementById("barra-resumo").textContent =
+        `Carrinho · ${qtdItens} ${qtdItens === 1 ? "item" : "itens"} · ${formatar(total)}`;
+ 
     // só mostra as linhas que têm valor
     document.getElementById("linha-entrega").hidden = entrega === 0;
     document.getElementById("linha-entrega-gratis").hidden = descontoEntrega === 0;
     document.getElementById("linha-cupom").hidden = descontoCupom === 0;
 }
-
+ 
 function adicionar(id) {
     carrinho[id] = (carrinho[id] || 0) + 1;
     salvarCarrinho();
     renderizarCarrinho();
 }
-
+ 
 function remover(id) {
     carrinho[id]--;
     if (carrinho[id] <= 0) delete carrinho[id];
     salvarCarrinho();
     renderizarCarrinho();
 }
-
+ 
 function limparCarrinho() {
     carrinho = {};
     cupomAtivo = null;
@@ -245,12 +250,12 @@ function limparCarrinho() {
     salvarCarrinho();
     renderizarCarrinho();
 }
-
+ 
 function mostrarMsgCupom(texto, tipo) {
     elMsgCupom.textContent = texto;
     elMsgCupom.className = "msg " + tipo;
 }
-
+ 
 // ======================================================
 // EVENTOS
 // ======================================================
@@ -261,7 +266,7 @@ elCategorias.addEventListener("click", e => {
     renderizarCategorias();
     renderizarProdutos();
 });
-
+ 
 // um listener para as duas grades (cardápio e promoções)
 [elGrid, elGridPromo].forEach(grade => {
     grade.addEventListener("click", e => {
@@ -269,14 +274,14 @@ elCategorias.addEventListener("click", e => {
         if (btn) adicionar(btn.dataset.add);
     });
 });
-
+ 
 elItens.addEventListener("click", e => {
     const mais = e.target.closest("[data-mais]");
     const menos = e.target.closest("[data-menos]");
     if (mais) adicionar(mais.dataset.mais);
     if (menos) remover(menos.dataset.menos);
 });
-
+ 
 elModos.addEventListener("click", e => {
     const btn = e.target.closest("[data-modo]");
     if (!btn) return;
@@ -284,7 +289,7 @@ elModos.addEventListener("click", e => {
     elModos.querySelectorAll(".modo").forEach(b => b.classList.toggle("ativo", b === btn));
     atualizarTotais();
 });
-
+ 
 document.getElementById("aplicar-cupom").addEventListener("click", () => {
     const codigo = document.getElementById("cupom").value.trim().toUpperCase();
     if (CUPONS[codigo]) {
@@ -296,9 +301,9 @@ document.getElementById("aplicar-cupom").addEventListener("click", () => {
     }
     atualizarTotais();
 });
-
+ 
 document.getElementById("limpar").addEventListener("click", limparCarrinho);
-
+ 
 document.getElementById("finalizar").addEventListener("click", () => {
     if (calcularSubtotal() === 0) {
         alert("Adicione itens ao carrinho antes de finalizar.");
@@ -307,13 +312,21 @@ document.getElementById("finalizar").addEventListener("click", () => {
     alert(`Pedido (${modo}) enviado! Total: ${document.getElementById("total").textContent}`);
     limparCarrinho();
 });
-
+ 
 // ======================================================
 // INÍCIO
 // ======================================================
 validarConfiguracao();
+ 
+// esconde a barra flutuante enquanto o carrinho de verdade está na tela
+const barraCarrinho = document.getElementById("barra-carrinho");
+new IntersectionObserver(([entrada]) => {
+    barraCarrinho.hidden = entrada.isIntersecting;
+}).observe(document.getElementById("carrinho"));
+ 
 document.getElementById("hero-icone").innerHTML = icone("classico");
 renderizarPromocoes();
 renderizarCategorias();
 renderizarProdutos();
 renderizarCarrinho();
+ 
