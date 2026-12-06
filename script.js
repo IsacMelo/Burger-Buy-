@@ -1,45 +1,93 @@
-// ---------- Dados ----------
+// ======================================================
+// CONFIGURAÇÕES (é aqui que você mexe no dia a dia)
+// ======================================================
+
+// Produtos em promoção:  "id-do-produto": preço promocional
+const PROMOCOES = {
+    "classico": 19.90,
+    "duplo-smash": 27.90,
+    "batata": 12,
+    "milkshake": 11
+};
+
+// Etiquetas: lista de ids que recebem cada uma
+// (a etiqueta "Promoção" aparece sozinha nos produtos de PROMOCOES)
+const ETIQUETAS = {
+    "mais-pedidos": ["classico", "cheddar-bacon", "batata"],
+    "novidade": ["jalapeno", "brownie"]
+};
+
+// Texto que aparece em cada etiqueta
+const ROTULOS = {
+    "promocao": "Promoção",
+    "novidade": "Novidade",
+    "mais-pedidos": "Mais pedidos"
+};
+
+const TAXA_ENTREGA = 6;
+const ENTREGA_GRATIS = true; // true = a taxa aparece e é abatida como desconto
+
+const CUPONS = { BURGER10: 0.10, BURGER20: 0.20 };
+
+// ======================================================
+// DADOS
+// ======================================================
 const produtos = [
-    { id: 1,  nome: "Clássico da Casa",  preco: 24, categoria: "Hambúrgueres", emoji: "🍔" },
-    { id: 2,  nome: "Cheddar Bacon",     preco: 29, categoria: "Hambúrgueres", emoji: "🍔" },
-    { id: 3,  nome: "Duplo Smash",       preco: 32, categoria: "Hambúrgueres", emoji: "🍔" },
-    { id: 4,  nome: "Frango Crocante",   preco: 27, categoria: "Hambúrgueres", emoji: "🍔" },
-    { id: 5,  nome: "Vegetariano",   preco: 26, categoria: "Hambúrgueres", emoji: "🥬" },
-    { id: 6,  nome: "Picante",  preco: 30, categoria: "Hambúrgueres", emoji: "🌶️" },
-    { id: 7,  nome: "Combo Clássico",    preco: 38, categoria: "Combos",       emoji: "🍟" },
-    { id: 8,  nome: "Combo Duplo",       preco: 46, categoria: "Combos",       emoji: "🍟" },
-    { id: 9,  nome: "Batata Frita",      preco: 16, categoria: "Porções",      emoji: "🍟" },
-    { id: 10, nome: "Onion Rings",       preco: 18, categoria: "Porções",      emoji: "🧅" },
-    { id: 11, nome: "Refrigerante",      preco: 7,  categoria: "Bebidas",      emoji: "🥤" },
-    { id: 12, nome: "Suco Natural",      preco: 9,  categoria: "Bebidas",      emoji: "🍹" },
-    { id: 13, nome: "Milkshake",         preco: 15, categoria: "Sobremesas",   emoji: "🥛" },
-    { id: 14, nome: "Brownie",           preco: 12, categoria: "Sobremesas",   emoji: "🍫" }
+    { id: "classico",       nome: "Clássico da Casa", preco: 24, categoria: "Hambúrgueres" },
+    { id: "cheddar-bacon",  nome: "Cheddar Bacon",    preco: 29, categoria: "Hambúrgueres" },
+    { id: "duplo-smash",    nome: "Duplo Smash",      preco: 32, categoria: "Hambúrgueres" },
+    { id: "frango",         nome: "Frango Crocante",  preco: 27, categoria: "Hambúrgueres" },
+    { id: "veggie",         nome: "Veggie Grelhado",  preco: 26, categoria: "Hambúrgueres" },
+    { id: "jalapeno",       nome: "Picante Jalapeño", preco: 30, categoria: "Hambúrgueres" },
+    { id: "combo-classico", nome: "Combo Clássico",   preco: 38, categoria: "Combos" },
+    { id: "combo-duplo",    nome: "Combo Duplo",      preco: 46, categoria: "Combos" },
+    { id: "batata",         nome: "Batata Frita",     preco: 16, categoria: "Porções" },
+    { id: "onion-rings",    nome: "Onion Rings",      preco: 18, categoria: "Porções" },
+    { id: "refri",          nome: "Refrigerante",     preco: 7,  categoria: "Bebidas" },
+    { id: "suco",           nome: "Suco Natural",     preco: 9,  categoria: "Bebidas" },
+    { id: "milkshake",      nome: "Milkshake",        preco: 15, categoria: "Sobremesas" },
+    { id: "brownie",        nome: "Brownie",          preco: 12, categoria: "Sobremesas" }
 ];
 
-const cupons = { BURGER10: 0.10, BURGER20: 0.20 };
-const TAXA_ENTREGA = 6;
-
-// ---------- Estado ----------
+// ======================================================
+// ESTADO
+// ======================================================
 let categoriaAtual = "Hambúrgueres";
 let modo = "Retirada";
 let cupomAtivo = null;
 let carrinho = carregarCarrinho(); // { idDoProduto: quantidade }
 
-// ---------- Elementos ----------
+// ======================================================
+// ELEMENTOS
+// ======================================================
 const elCategorias = document.getElementById("categorias");
 const elGrid = document.getElementById("grid");
+const elSecaoPromo = document.getElementById("promocoes");
+const elGridPromo = document.getElementById("grid-promocoes");
 const elItens = document.getElementById("itens-carrinho");
 const elModos = document.getElementById("modos");
 const elMsgCupom = document.getElementById("msg-cupom");
 
-// ---------- Utilidades ----------
+// ======================================================
+// UTILIDADES
+// ======================================================
 function formatar(valor) {
     return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
 
+function arredondar(valor) {
+    return Math.round(valor * 100) / 100;
+}
+
 function carregarCarrinho() {
     try {
-        return JSON.parse(localStorage.getItem("carrinho")) || {};
+        const salvo = JSON.parse(localStorage.getItem("carrinho")) || {};
+        // descarta ids que não existem mais (ex.: produto removido ou id antigo)
+        const limpo = {};
+        for (const id in salvo) {
+            if (produtos.some(p => p.id === id)) limpo[id] = salvo[id];
+        }
+        return limpo;
     } catch {
         return {};
     }
@@ -49,7 +97,58 @@ function salvarCarrinho() {
     localStorage.setItem("carrinho", JSON.stringify(carrinho));
 }
 
-// ---------- Cardápio ----------
+// Avisa no console se algum id das configurações estiver errado
+function validarConfiguracao() {
+    const ids = produtos.map(p => p.id);
+    const conferir = (id, onde) => {
+        if (!ids.includes(id)) console.warn(`Id "${id}" em ${onde} não existe em produtos.`);
+    };
+    Object.keys(PROMOCOES).forEach(id => conferir(id, "PROMOCOES"));
+    Object.entries(ETIQUETAS).forEach(([nome, lista]) => lista.forEach(id => conferir(id, `ETIQUETAS.${nome}`)));
+}
+
+// ======================================================
+// PREÇOS E ETIQUETAS
+// ======================================================
+function emPromocao(produto) {
+    return produto.id in PROMOCOES;
+}
+
+function precoAtual(produto) {
+    return emPromocao(produto) ? PROMOCOES[produto.id] : produto.preco;
+}
+
+function etiquetasDe(produto) {
+    const lista = [];
+    if (emPromocao(produto)) lista.push("promocao");
+    for (const nome in ETIQUETAS) {
+        if (ETIQUETAS[nome].includes(produto.id)) lista.push(nome);
+    }
+    return lista;
+}
+
+// ======================================================
+// CARDÁPIO
+// ======================================================
+function criarCard(p) {
+    const etiquetas = etiquetasDe(p)
+        .map(nome => `<span class="etiqueta ${nome}">${ROTULOS[nome]}</span>`)
+        .join("");
+
+    const precos = emPromocao(p)
+        ? `<span class="preco-antigo">${formatar(p.preco)}</span><span class="preco">${formatar(precoAtual(p))}</span>`
+        : `<span class="preco">${formatar(p.preco)}</span>`;
+
+    return `
+        <article class="card">
+            <div class="etiquetas">${etiquetas}</div>
+            <div class="icone">${icone(p.id)}</div>
+            <h3>${p.nome}</h3>
+            <div class="precos">${precos}</div>
+            <button data-add="${p.id}">Adicionar</button>
+        </article>`;
+}
+
 function renderizarCategorias() {
     const nomes = [...new Set(produtos.map(p => p.categoria))];
     elCategorias.innerHTML = nomes
@@ -60,17 +159,19 @@ function renderizarCategorias() {
 function renderizarProdutos() {
     elGrid.innerHTML = produtos
         .filter(p => p.categoria === categoriaAtual)
-        .map(p => `
-            <article class="card">
-                <div class="emoji">${p.emoji}</div>
-                <h3>${p.nome}</h3>
-                <span class="preco">${formatar(p.preco)}</span>
-                <button data-add="${p.id}">Adicionar</button>
-            </article>`)
+        .map(criarCard)
         .join("");
 }
 
-// ---------- Carrinho ----------
+function renderizarPromocoes() {
+    const lista = produtos.filter(emPromocao);
+    elSecaoPromo.hidden = lista.length === 0; // sem promoção, a área some
+    elGridPromo.innerHTML = lista.map(criarCard).join("");
+}
+
+// ======================================================
+// CARRINHO
+// ======================================================
 function renderizarCarrinho() {
     const ids = Object.keys(carrinho);
 
@@ -78,7 +179,7 @@ function renderizarCarrinho() {
         elItens.innerHTML = `<li class="vazio">Seu carrinho está vazio.</li>`;
     } else {
         elItens.innerHTML = ids.map(id => {
-            const p = produtos.find(prod => prod.id === Number(id));
+            const p = produtos.find(prod => prod.id === id);
             const qtd = carrinho[id];
             return `
                 <li class="item">
@@ -88,7 +189,7 @@ function renderizarCarrinho() {
                         <span>${qtd}</span>
                         <button data-mais="${id}" aria-label="Aumentar ${p.nome}">+</button>
                     </span>
-                    <span class="item-preco">${formatar(p.preco * qtd)}</span>
+                    <span class="item-preco">${formatar(precoAtual(p) * qtd)}</span>
                 </li>`;
         }).join("");
     }
@@ -97,22 +198,30 @@ function renderizarCarrinho() {
 }
 
 function calcularSubtotal() {
-    return Object.entries(carrinho).reduce((soma, [id, qtd]) => {
-        const p = produtos.find(prod => prod.id === Number(id));
-        return soma + p.preco * qtd;
+    const soma = Object.entries(carrinho).reduce((acc, [id, qtd]) => {
+        const p = produtos.find(prod => prod.id === id);
+        return acc + precoAtual(p) * qtd;
     }, 0);
+    return arredondar(soma);
 }
 
 function atualizarTotais() {
     const subtotal = calcularSubtotal();
     const entrega = modo === "Delivery" && subtotal > 0 ? TAXA_ENTREGA : 0;
-    const desconto = cupomAtivo ? subtotal * cupons[cupomAtivo] : 0;
-    const total = subtotal + entrega - desconto;
+    const descontoEntrega = ENTREGA_GRATIS ? entrega : 0;
+    const descontoCupom = cupomAtivo ? arredondar(subtotal * CUPONS[cupomAtivo]) : 0;
+    const total = subtotal + entrega - descontoEntrega - descontoCupom;
 
     document.getElementById("subtotal").textContent = formatar(subtotal);
     document.getElementById("entrega").textContent = formatar(entrega);
-    document.getElementById("desconto").textContent = "− " + formatar(desconto);
+    document.getElementById("entrega-gratis").textContent = "− " + formatar(descontoEntrega);
+    document.getElementById("desconto").textContent = "− " + formatar(descontoCupom);
     document.getElementById("total").textContent = formatar(total);
+
+    // só mostra as linhas que têm valor
+    document.getElementById("linha-entrega").hidden = entrega === 0;
+    document.getElementById("linha-entrega-gratis").hidden = descontoEntrega === 0;
+    document.getElementById("linha-cupom").hidden = descontoCupom === 0;
 }
 
 function adicionar(id) {
@@ -142,7 +251,9 @@ function mostrarMsgCupom(texto, tipo) {
     elMsgCupom.className = "msg " + tipo;
 }
 
-// ---------- Eventos ----------
+// ======================================================
+// EVENTOS
+// ======================================================
 elCategorias.addEventListener("click", e => {
     const btn = e.target.closest("[data-categoria]");
     if (!btn) return;
@@ -151,9 +262,12 @@ elCategorias.addEventListener("click", e => {
     renderizarProdutos();
 });
 
-elGrid.addEventListener("click", e => {
-    const btn = e.target.closest("[data-add]");
-    if (btn) adicionar(btn.dataset.add);
+// um listener para as duas grades (cardápio e promoções)
+[elGrid, elGridPromo].forEach(grade => {
+    grade.addEventListener("click", e => {
+        const btn = e.target.closest("[data-add]");
+        if (btn) adicionar(btn.dataset.add);
+    });
 });
 
 elItens.addEventListener("click", e => {
@@ -173,7 +287,7 @@ elModos.addEventListener("click", e => {
 
 document.getElementById("aplicar-cupom").addEventListener("click", () => {
     const codigo = document.getElementById("cupom").value.trim().toUpperCase();
-    if (cupons[codigo]) {
+    if (CUPONS[codigo]) {
         cupomAtivo = codigo;
         mostrarMsgCupom(`Cupom ${codigo} aplicado!`, "ok");
     } else {
@@ -194,7 +308,12 @@ document.getElementById("finalizar").addEventListener("click", () => {
     limparCarrinho();
 });
 
-// ---------- Início ----------
+// ======================================================
+// INÍCIO
+// ======================================================
+validarConfiguracao();
+document.getElementById("hero-icone").innerHTML = icone("classico");
+renderizarPromocoes();
 renderizarCategorias();
 renderizarProdutos();
 renderizarCarrinho();
