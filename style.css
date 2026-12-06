@@ -7,20 +7,20 @@
     --card: #FFFAF2;
     --sombra: 0 6px 24px rgba(23, 23, 23, .08);
 }
-
+ 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-
+ 
 html { scroll-behavior: smooth; }
-
+ 
 body {
     font-family: "Poppins", system-ui, sans-serif;
     background: var(--creme);
     color: var(--preto);
 }
-
+ 
 /* o atributo hidden precisa ganhar do display: flex */
 [hidden] { display: none !important; }
-
+ 
 /* ---------- Header ---------- */
 header {
     max-width: 1280px;
@@ -30,21 +30,21 @@ header {
     align-items: center;
     gap: 10px;
 }
-
+ 
 .logo {
     width: 40px;
     height: 40px;
     border-radius: 12px;
     background: var(--preto) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%23C66A32' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 11h16M5 15h14M6 7a6 6 0 0 1 12 0zM6 19h12'/%3E%3C/svg%3E") center no-repeat;
 }
-
+ 
 .brand { font-weight: 700; font-size: 22px; }
-
+ 
 nav { margin-left: auto; }
 nav ul { list-style: none; display: flex; gap: 28px; }
 nav a { color: var(--preto); text-decoration: none; font-size: 14px; font-weight: 500; }
 nav a:hover { color: var(--vermelho); }
-
+ 
 /* ---------- Botões ---------- */
 .btn {
     min-height: 46px;
@@ -62,7 +62,7 @@ nav a:hover { color: var(--vermelho); }
 .btn-escuro { background: var(--preto); color: var(--creme); }
 .btn-contorno { background: transparent; color: var(--preto); border-color: var(--preto); }
 .btn:hover { opacity: .88; }
-
+ 
 /* ---------- Hero ---------- */
 .hero {
     max-width: 1200px;
@@ -87,7 +87,7 @@ nav a:hover { color: var(--vermelho); }
     display: flex; align-items: center; justify-content: center;
 }
 .hero-circulo svg { width: 170px; height: 170px; }
-
+ 
 /* ---------- Layout principal ---------- */
 .layout {
     max-width: 1200px;
@@ -101,12 +101,12 @@ nav a:hover { color: var(--vermelho); }
 .coluna { flex: 1 1 560px; display: flex; flex-direction: column; gap: 32px; }
 section[id] { scroll-margin-top: 16px; }
 h2 { font-size: 24px; margin-bottom: 16px; }
-
+ 
 .secao-promo { background: var(--creme-escuro); border-radius: 24px; padding: 24px; }
 .secao-promo h2 { margin-bottom: 4px; }
 .subtitulo { font-size: 14px; margin-bottom: 16px; }
 .secao-promo .card { border: 2px solid var(--laranja); }
-
+ 
 .categorias { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
 .chip {
     min-height: 44px;
@@ -119,9 +119,9 @@ h2 { font-size: 24px; margin-bottom: 16px; }
     cursor: pointer;
 }
 .chip.ativo { background: var(--preto); color: var(--creme); }
-
+ 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
-
+ 
 /* ---------- Cards ---------- */
 .card {
     position: relative;
@@ -147,7 +147,7 @@ h2 { font-size: 24px; margin-bottom: 16px; }
     font: 500 14px "Poppins", sans-serif; cursor: pointer;
 }
 .card button:hover { background: var(--vermelho); }
-
+ 
 /* ---------- Etiquetas ---------- */
 .etiquetas {
     display: flex;
@@ -160,7 +160,7 @@ h2 { font-size: 24px; margin-bottom: 16px; }
 .etiqueta.promocao { background: var(--vermelho); color: var(--creme); }
 .etiqueta.novidade { background: var(--laranja); color: var(--preto); }
 .etiqueta.mais-pedidos { background: var(--preto); color: var(--creme); }
-
+ 
 /* ---------- Carrinho ---------- */
 .carrinho {
     flex: 0 1 340px;
@@ -176,7 +176,7 @@ h2 { font-size: 24px; margin-bottom: 16px; }
     top: 16px;
 }
 .carrinho h2 { font-size: 20px; margin: 0; }
-
+ 
 .modos { display: flex; gap: 8px; }
 .modo {
     flex: 1; min-height: 44px; border: 0; border-radius: 12px;
@@ -184,7 +184,7 @@ h2 { font-size: 24px; margin-bottom: 16px; }
     font: 500 13px "Poppins", sans-serif; cursor: pointer;
 }
 .modo.ativo { background: var(--laranja); font-weight: 600; }
-
+ 
 .itens { list-style: none; display: flex; flex-direction: column; gap: 10px; min-height: 40px; }
 .itens .vazio { color: #6b6b6b; font-size: 14px; }
 .item { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; }
@@ -195,7 +195,7 @@ h2 { font-size: 24px; margin-bottom: 16px; }
     background: var(--creme); color: var(--vermelho); font-weight: 700; cursor: pointer;
 }
 .item-preco { min-width: 76px; text-align: right; font-weight: 600; }
-
+ 
 .cupom { display: flex; gap: 8px; }
 .cupom input {
     flex: 1; min-width: 0; padding: 0 12px; min-height: 46px;
@@ -205,13 +205,17 @@ h2 { font-size: 24px; margin-bottom: 16px; }
 .msg { font-size: 12px; min-height: 16px; }
 .msg.ok { color: #0a6b4f; }
 .msg.erro { color: #b3261e; }
-
+ 
 .linha { display: flex; justify-content: space-between; font-size: 14px; }
 .linha.desconto { color: #0a6b4f; }
 .linha.total { background: var(--creme); border-radius: 12px; padding: 12px 14px; font-weight: 600; font-size: 16px; }
-
+ 
 footer { text-align: center; padding: 24px; font-size: 13px; }
-
+ 
+/* ---------- Barra flutuante do carrinho (só no celular) ---------- */
+.barra-carrinho { display: none; }
+#carrinho { scroll-margin-top: 16px; }
+ 
 /* ---------- Responsivo ---------- */
 @media (max-width: 720px) {
     header { padding: 16px 20px; flex-wrap: wrap; }
@@ -220,4 +224,27 @@ footer { text-align: center; padding: 24px; font-size: 13px; }
     .hero h1 { font-size: 32px; }
     .layout { padding: 8px 16px 48px; }
     .carrinho { position: static; flex-basis: 100%; }
+ 
+    body { padding-bottom: 88px; } /* espaço pra barra não cobrir o rodapé */
+ 
+    .barra-carrinho {
+        display: flex;
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        z-index: 10;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 8px 8px 8px 16px;
+        background: var(--preto);
+        color: var(--creme);
+        border-radius: 16px;
+        font-size: 13px;
+        font-weight: 500;
+        box-shadow: 0 8px 24px rgba(23, 23, 23, .25);
+    }
+    .barra-carrinho .btn { min-height: 40px; padding: 0 16px; font-size: 13px; white-space: nowrap; }
 }
+ 
