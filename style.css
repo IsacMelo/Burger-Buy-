@@ -1,0 +1,192 @@
+:root {
+    --roxo: #5B45E0;
+    --roxo-claro: #E0DEFF;
+    --roxo-medio: #7A67EE;
+    --verde: #14D39E;
+    --preto: #141413;
+    --fundo: #F6F5FB;
+    --branco: #fff;
+    --sombra: 0 6px 24px rgba(91, 69, 224, .08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: "Poppins", system-ui, sans-serif;
+    background: var(--fundo);
+    color: var(--preto);
+}
+
+/* ---------- Header ---------- */
+header {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--roxo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 11h16M5 15h14M6 7a6 6 0 0 1 12 0zM6 19h12'/%3E%3C/svg%3E") center no-repeat;
+}
+
+.brand { font-weight: 700; font-size: 22px; }
+
+nav { margin-left: auto; }
+nav ul { list-style: none; display: flex; gap: 28px; }
+nav a { color: var(--preto); text-decoration: none; font-size: 14px; font-weight: 500; }
+nav a:hover { color: var(--roxo); }
+
+/* ---------- Botões ---------- */
+.btn {
+    min-height: 46px;
+    padding: 0 24px;
+    border-radius: 14px;
+    border: 2px solid transparent;
+    font: 600 14px "Poppins", sans-serif;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+.btn-claro { background: var(--branco); color: var(--roxo); }
+.btn-escuro { background: var(--preto); color: var(--branco); }
+.btn-contorno { background: var(--branco); color: var(--preto); border-color: var(--preto); }
+.btn:hover { opacity: .88; }
+
+/* ---------- Hero ---------- */
+.hero {
+    max-width: 1200px;
+    margin: 0 auto 24px;
+    background: var(--roxo);
+    color: var(--branco);
+    border-radius: 32px;
+    padding: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+}
+.hero-texto { max-width: 520px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+.hero h1 { font-size: 46px; line-height: 1.1; }
+.hero p { color: var(--roxo-claro); line-height: 1.6; }
+.selo { background: var(--verde); color: var(--preto); font-weight: 600; font-size: 13px; padding: 6px 14px; border-radius: 999px; }
+.hero-circulo {
+    width: 240px; height: 240px; border-radius: 50%;
+    background: var(--roxo-medio);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 110px;
+}
+
+/* ---------- Layout principal ---------- */
+.layout {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 8px 0 48px;
+    display: flex;
+    gap: 32px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+#cardapio { flex: 1 1 560px; }
+h2 { font-size: 24px; margin-bottom: 16px; }
+
+.categorias { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+.chip {
+    min-height: 44px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 16px;
+    background: var(--branco);
+    font: 500 14px "Poppins", sans-serif;
+    cursor: pointer;
+}
+.chip.ativo { background: var(--preto); color: var(--branco); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+
+.card {
+    background: var(--branco);
+    border-radius: 20px;
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    box-shadow: var(--sombra);
+    text-align: center;
+}
+.card .emoji { font-size: 56px; }
+.card h3 { font-size: 15px; }
+.card .preco { color: var(--roxo); font-weight: 600; }
+.card button {
+    margin-top: 4px; width: 100%; min-height: 44px;
+    border: 0; border-radius: 12px;
+    background: var(--preto); color: var(--branco);
+    font: 500 14px "Poppins", sans-serif; cursor: pointer;
+}
+.card button:hover { background: var(--roxo); }
+
+/* ---------- Carrinho ---------- */
+.carrinho {
+    flex: 0 1 340px;
+    min-width: 280px;
+    background: var(--branco);
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: var(--sombra);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: sticky;
+    top: 16px;
+}
+.carrinho h2 { font-size: 20px; margin: 0; }
+
+.modos { display: flex; gap: 8px; }
+.modo {
+    flex: 1; min-height: 44px; border: 0; border-radius: 12px;
+    background: #EDECF3; font: 500 13px "Poppins", sans-serif; cursor: pointer;
+}
+.modo.ativo { background: var(--verde); font-weight: 600; }
+
+.itens { list-style: none; display: flex; flex-direction: column; gap: 10px; min-height: 40px; }
+.itens .vazio { color: #6b6b6b; font-size: 14px; }
+.item { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; }
+.item-nome { flex: 1; }
+.qtd { display: flex; align-items: center; gap: 6px; }
+.qtd button {
+    width: 28px; height: 28px; border: 0; border-radius: 8px;
+    background: var(--roxo-claro); color: var(--roxo); font-weight: 700; cursor: pointer;
+}
+.item-preco { min-width: 76px; text-align: right; font-weight: 600; }
+
+.cupom { display: flex; gap: 8px; }
+.cupom input {
+    flex: 1; min-width: 0; padding: 0 12px; min-height: 46px;
+    border: 2px solid var(--roxo-claro); border-radius: 12px; font: 14px "Poppins", sans-serif;
+}
+.msg { font-size: 12px; min-height: 16px; }
+.msg.ok { color: #0a7d5c; }
+.msg.erro { color: #b3261e; }
+
+.linha { display: flex; justify-content: space-between; font-size: 14px; }
+.linha.total { background: #F0EFFF; border-radius: 12px; padding: 12px 14px; font-weight: 600; font-size: 16px; }
+
+footer { text-align: center; padding: 24px; color: #6b6b6b; font-size: 13px; }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 720px) {
+    header { padding: 16px 20px; flex-wrap: wrap; }
+    nav { width: 100%; margin-left: 0; }
+    .hero { padding: 28px; margin: 0 16px 24px; }
+    .hero h1 { font-size: 32px; }
+    .layout { padding: 8px 16px 48px; }
+    .carrinho { position: static; flex-basis: 100%; }
+}

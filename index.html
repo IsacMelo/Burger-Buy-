@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Burger Buy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo"></div>
+        <div class="brand">Burger Buy</div>
+        <nav>
+            <ul>
+                <li><a href="#cardapio">Cardápio</a></li>
+                <li><a href="#cardapio">Promoções</a></li>
+                <li><a href="#rodape">Suporte</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-texto">
+                <span class="selo">Entrega grátis hoje</span>
+                <h1>Hambúrguer artesanal, do jeito que você gosta.</h1>
+                <p>Escolha, monte seu pedido e receba quentinho.</p>
+                <a href="#cardapio" class="btn btn-claro">Fazer pedido</a>
+            </div>
+            <div class="hero-circulo">🍔</div>
+        </section>
+
+        <div class="layout">
+            <section id="cardapio">
+                <h2>Cardápio</h2>
+                <div class="categorias" id="categorias"></div>
+                <div class="grid" id="grid"></div>
+            </section>
+
+            <aside class="carrinho">
+                <h2>Seu pedido</h2>
+
+                <div class="modos" id="modos">
+                    <button class="modo ativo" data-modo="Retirada">Retirada</button>
+                    <button class="modo" data-modo="Delivery">Delivery</button>
+                </div>
+
+                <ul id="itens-carrinho" class="itens"></ul>
+
+                <div class="cupom">
+                    <input type="text" id="cupom" placeholder="Cupom (ex: BURGER10)">
+                    <button id="aplicar-cupom" class="btn btn-contorno">Aplicar</button>
+                </div>
+                <p id="msg-cupom" class="msg"></p>
+
+                <div class="linha"><span>Subtotal</span><span id="subtotal">R$ 0,00</span></div>
+                <div class="linha"><span>Entrega</span><span id="entrega">R$ 0,00</span></div>
+                <div class="linha"><span>Desconto</span><span id="desconto">R$ 0,00</span></div>
+                <div class="linha total"><span>Total</span><span id="total">R$ 0,00</span></div>
+
+                <button id="finalizar" class="btn btn-escuro">Finalizar pedido</button>
+                <button id="limpar" class="btn btn-contorno">Limpar carrinho</button>
+            </aside>
+        </div>
+    </main>
+
+    <footer id="rodape">
+        <p>Burger Buy · Protótipo</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
