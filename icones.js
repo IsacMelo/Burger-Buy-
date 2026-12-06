@@ -1,5 +1,5 @@
 // ======================================================
-// ÍCONES EM SVG (no lugar dos emojis)
+// ÍCONES EM SVG
 // Cada ícone é desenhado num quadrado de 80x80.
 // ======================================================
 
